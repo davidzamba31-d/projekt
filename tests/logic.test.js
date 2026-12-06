@@ -155,3 +155,21 @@ describe('štatistika', () => {
     assert.equal(L.porovnanie(akt, prazdny).vysledok, 'NEDOSTATOK_DAT');
   });
 });
+
+describe('farebný režim', () => {
+  test('svetlý a tmavý platia bez ohľadu na zariadenie', () => {
+    assert.equal(L.vyslednaTema('svetly', true), 'svetly');
+    assert.equal(L.vyslednaTema('tmavy', false), 'tmavy');
+  });
+
+  test('podľa zariadenia kopíruje režim telefónu', () => {
+    assert.equal(L.vyslednaTema('system', true), 'tmavy');
+    assert.equal(L.vyslednaTema('system', false), 'svetly');
+  });
+
+  test('neznáma alebo chýbajúca voľba = podľa zariadenia', () => {
+    assert.equal(L.platnaTema(null), 'system');
+    assert.equal(L.platnaTema('biely'), 'system');
+    assert.equal(L.vyslednaTema(undefined, true), 'tmavy');
+  });
+});
