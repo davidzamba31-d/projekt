@@ -1,0 +1,11 @@
+{
+  "name": "co-mam-v-chladnicke",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PWA na sledovanie potravín a ich dátumov spotreby",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node --test"
+  }
+}
