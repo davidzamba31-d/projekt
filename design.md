@@ -39,8 +39,7 @@ Rozdelenie do vrstiev:
 │   ├── app.js              # router + obrazovky
 │   ├── logic.js            # čistá logika (testovaná)
 │   ├── db.js               # IndexedDB
-│   ├── notifications.js    # notifikácie
-│   └── tema.js             # farebný režim
+│   └── notifications.js    # notifikácie
 ├── icons/                  # 192 px, 512 px, 512 px maskable
 ├── tests/logic.test.js
 └── package.json            # npm start, npm test
@@ -140,17 +139,7 @@ O povolenie sa žiada až po zapnutí prepínača v nastaveniach, nie pri štart
 - Požiadavky sa obsluhujú stratégiou **cache first**: najprv cache, potom sieť. Navigácia bez internetu vráti `index.html`.
 - **Aktualizácia:** po zmene súborov sa zvýši konštanta `VERZIA` v `sw.js`. Prehliadač nainštaluje nový service worker, ktorý pri aktivácii zmaže starú cache.
 
-## 8. Farebný režim
-
-Používateľ si v nastaveniach vyberie **Svetlý**, **Tmavý** alebo **Podľa zariadenia** (predvolené).
-
-- Farby sú definované ako CSS premenné. Tmavá sada platí, keď má `<html>` atribút `data-tema="tmavy"`. Komponenty preto nepoznajú režim a iba používajú premenné.
-- Výsledný režim počíta funkcia `vyslednaTema(volba, zariadenieTmave)` v `logic.js` (je otestovaná). Pri voľbe *Podľa zariadenia* sa použije `matchMedia('(prefers-color-scheme: dark)')`.
-- `tema.js` sleduje zmenu tohto dotazu, takže keď sa telefón večer prepne do tmavého režimu, aplikácia sa prepne hneď.
-- **Voľba sa ukladá do localStorage, nie do IndexedDB**, pretože ju treba prečítať synchrónne. Malý skript v `<head>` nastaví atribút ešte pred vykreslením stránky, takže pri otvorení nebliká svetlá obrazovka v tmavom režime.
-- Mení sa aj `<meta name="theme-color">` (farba stavovej lišty) a CSS vlastnosť `color-scheme`, aby sa natívne prvky (výber dátumu, posuvníky) zobrazili v rovnakom režime.
-
-## 9. Technické rozhodnutia
+## 8. Technické rozhodnutia
 
 | Rozhodnutie | Zvolené | Alternatíva | Prečo |
 |---|---|---|---|
@@ -160,7 +149,6 @@ Používateľ si v nastaveniach vyberie **Svetlý**, **Tmavý** alebo **Podľa z
 | Formát dátumu | text `RRRR-MM-DD` | timestamp, objekt `Date` | bez problémov s časovými zónami, priamo triediteľný |
 | Navigácia | hash routing | History API | funguje na statickom hostingu bez presmerovaní |
 | Notifikácie | kontrola pri otvorení + Periodic Background Sync | push notifikácie zo servera | push potrebuje server, čo je mimo rozsahu MVP |
-| Uloženie farebného režimu | localStorage | IndexedDB | treba ho prečítať synchrónne pred vykreslením stránky |
 | Testy | Node.js test runner | Jest | zabudovaný v Node.js, nič netreba inštalovať |
 
 ### Známe obmedzenia
@@ -168,12 +156,12 @@ Používateľ si v nastaveniach vyberie **Svetlý**, **Tmavý** alebo **Podľa z
 - Service worker obsahuje malú kópiu logiky na výpočet „zajtra expiruje“, pretože klasický service worker nevie načítať ES moduly vo všetkých prehliadačoch.
 - Ak používateľ vymaže údaje prehliadača, zmažú sa aj údaje aplikácie (cloudová záloha je non-goal).
 
-## 10. Testovanie
+## 9. Testovanie
 
-- **Unit testy** (`npm test`, 28 testov): hraničné hodnoty stavu potraviny (−1, 0, 3, 4 dni), triedenie a filter, validácia formulára, skloňovanie, texty notifikácií, štatistika a porovnanie cez prelom roka, výber farebného režimu.
+- **Unit testy** (`npm test`, 25 testov): hraničné hodnoty stavu potraviny (−1, 0, 3, 4 dni), triedenie a filter, validácia formulára, skloňovanie, texty notifikácií, štatistika a porovnanie cez prelom roka.
 - **Manuálne testy** podľa akceptačných kritérií v spec.md na Androide (Chrome) a iPhone (Safari), vrátane offline režimu a tmavého režimu.
 - **Lighthouse** v Chrome DevTools na overenie podmienok PWA a prístupnosti.
 
-## 11. Možné rozšírenia po MVP
+## 10. Možné rozšírenia po MVP
 
 Skenovanie čiarových kódov (BarcodeDetector API / kamera), zdieľaná chladnička cez backend (napr. Firebase) s push notifikáciami, návrhy receptov, export a import dát do súboru.

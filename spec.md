@@ -64,7 +64,6 @@ Mimo rozsahu MVP je skenovanie čiarových kódov, zdieľanie medzi používate�
 | F13 | Pri prázdnom zozname aplikácia zobrazí informačný text a výzvu na pridanie prvej potraviny. | – |
 | F14 | V nastaveniach je tlačidlo *Skontrolovať teraz*, ktoré okamžite pošle notifikáciu o potravinách expirujúcich zajtra (aj na predvedenie funkcie). | US 3.1 |
 | F15 | Nastavenia obsahujú návod na inštaláciu aplikácie na plochu pre Android a iPhone. | US 5.1 |
-| F16 | V nastaveniach si používateľ vyberie farebný režim: *Svetlý*, *Tmavý* alebo *Podľa zariadenia* (predvolené). Pri voľbe *Podľa zariadenia* sa aplikácia prepne hneď, keď sa zmení režim telefónu. Voľba sa zapamätá. | US 5.3 |
 
 ## 6. Nefunkčné požiadavky
 
@@ -76,7 +75,7 @@ Mimo rozsahu MVP je skenovanie čiarových kódov, zdieľanie medzi používate�
 | N4 | **Rýchlosť:** pridanie potraviny zaberie bežnému používateľovi do 15 sekúnd, zoznam do 200 položiek sa načíta bez viditeľného oneskorenia. |
 | N5 | **Použiteľnosť:** stav potraviny je okrem farby vyjadrený aj textom/ikonou (kvôli farbosleposti). Ovládacie prvky majú min. 48 dp. |
 | N6 | **Jazyk:** používateľské rozhranie je v slovenčine vrátane správneho skloňovania (1 deň, 2 dni, 5 dní). |
-| N7 | **Vzhľad:** mobile-first dizajn, svetlý a tmavý režim (podľa voľby používateľa alebo zariadenia). Pri otvorení aplikácie nesmie stránka bliknúť v nesprávnom režime. |
+| N7 | **Vzhľad:** mobile-first dizajn, svetlý aj tmavý režim podľa nastavenia systému. |
 | N8 | **Súkromie:** dáta sa ukladajú iba lokálne v zariadení. |
 | N9 | **Inštalovateľnosť:** aplikácia spĺňa podmienky PWA (manifest, ikony, service worker, HTTPS) a dá sa pridať na plochu. |
 | N10 | **Bezpečnosť:** všetok text od používateľa sa pred vložením do stránky escapuje (ochrana pred XSS). |
@@ -87,7 +86,7 @@ Mimo rozsahu MVP je skenovanie čiarových kódov, zdieľanie medzi používate�
 2. **Pridať / upraviť potravinu:** formulár
 3. **Detail potraviny:** údaje, tlačidlá *Upraviť* a *Odstrániť*
 4. **Štatistika:** čísla za aktuálny mesiac a porovnanie s minulým
-5. **Nastavenia:** výber farebného režimu, prepínač notifikácií, tlačidlo *Skontrolovať teraz*, návod na inštaláciu
+5. **Nastavenia:** prepínač notifikácií, tlačidlo *Skontrolovať teraz*, návod na inštaláciu
 
 ## 8. Akceptačné kritériá (výber)
 
@@ -98,4 +97,3 @@ Mimo rozsahu MVP je skenovanie čiarových kódov, zdieľanie medzi používate�
 - **AK5 (F10):** Keď notifikácie vypnem, žiadnu notifikáciu nedostanem.
 - **AK6 (N3):** Keď aplikáciu zavriem a reštartujem telefón, všetky potraviny zostanú uložené.
 - **AK7 (N2):** Keď zapnem režim lietadlo a otvorím nainštalovanú aplikáciu, načíta sa a viem pridať potravinu.
-- **AK8 (F16):** Keď v nastaveniach vyberiem *Tmavý*, aplikácia sa hneď prepne do tmavého režimu a zostane v ňom aj po zatvorení a znovuotvorení, aj keď má telefón svetlý režim.

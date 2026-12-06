@@ -29,18 +29,19 @@ Jednoduchá aplikácia pre jedného používateľa, ktorá funguje offline:
 - **Zdieľanie chladničky s ostatnými (rodina, spolubývajúci).** Potrebovalo by účty, prihlasovanie, server a synchronizáciu. To je samostatný projekt.
 - **Návrhy receptov z toho, čo mám doma.** Pekná funkcia, ale nerieši hlavný problém (zabúdanie na expiráciu) a vyžaduje externé API.
 - **Nákupný zoznam.** Je to iný problém. Najprv chcem overiť, či ľudia budú potraviny vôbec zapisovať.
-- **Verzia pre iOS a web.** Sústredím sa na jednu platformu, aby bola aplikácia dotiahnutá.
+- **Natívna aplikácia a publikovanie v Google Play / App Store.** Aplikácia je PWA, takže sa dá nainštalovať priamo z prehliadača na Android aj iPhone bez obchodu s aplikáciami a bez samostatného kódu pre každú platformu.
 - **Cloudová záloha dát.** Pre MVP stačí lokálne úložisko v telefóne.
 
 ## Aké technológie potrebujem
 
 | Oblasť | Technológia |
 |---|---|
-| Platforma | Android |
-| Jazyk | Kotlin |
-| UI | Jetpack Compose (Material 3) |
-| Architektúra | MVVM (ViewModel + StateFlow) |
-| Lokálna databáza | Room (SQLite) |
-| Notifikácie / plánovanie | WorkManager + NotificationManager |
-| Vývojové prostredie | Android Studio |
+| Typ aplikácie | PWA (Progressive Web App), inštalovateľná na Android aj iPhone |
+| Jazyky | HTML, CSS, JavaScript (ES moduly), bez frameworku |
+| Lokálna databáza | IndexedDB |
+| Offline režim | Service Worker + Cache API |
+| Inštalácia na plochu | Web App Manifest |
+| Notifikácie | Notifications API, Periodic Background Sync |
+| Testy | Node.js test runner (`node --test`) |
+| Hosting | GitHub Pages |
 | Verzovanie | Git + GitHub |

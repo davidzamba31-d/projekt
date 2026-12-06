@@ -5,7 +5,7 @@
 //
 // Pri každej zmene súborov aplikácie zvýš VERZIA, aby si telefóny stiahli novú verziu.
 
-const VERZIA = 'chladnicka-v2';
+const VERZIA = 'chladnicka-v1';
 
 const SUBORY = [
   './',
@@ -16,7 +16,6 @@ const SUBORY = [
   './js/logic.js',
   './js/db.js',
   './js/notifications.js',
-  './js/tema.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
