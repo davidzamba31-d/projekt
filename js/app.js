@@ -4,6 +4,7 @@
 import * as L from './logic.js';
 import * as db from './db.js';
 import * as notif from './notifications.js';
+import * as tema from './tema.js';
 
 const app = document.getElementById('app');
 const nadpis = document.getElementById('nadpis');
@@ -339,7 +340,27 @@ async function obrazovkaNastavenia() {
     denied: 'Notifikácie sú v prehliadači zablokované. Povoľ ich v nastaveniach stránky a skús znova.',
   }[povolenie] ?? '';
 
+  const aktualnaTema = tema.volba();
+  const moznostiTemy = [
+    [L.TEMY.SVETLY, '☀️', 'Svetlý'],
+    [L.TEMY.TMAVY, '🌙', 'Tmavý'],
+    [L.TEMY.SYSTEM, '📱', 'Podľa zariadenia'],
+  ];
+
   app.innerHTML = `
+    <section class="karta">
+      <fieldset class="vyber-temy">
+        <legend>Farebný režim</legend>
+        <p>Pri voľbe „Podľa zariadenia“ sa aplikácia prispôsobí nastaveniu telefónu.</p>
+        <div class="segmenty">
+          ${moznostiTemy.map(([hodnota, ikona, text]) => `
+            <label>
+              <input type="radio" name="tema" value="${hodnota}" ${aktualnaTema === hodnota ? 'checked' : ''}>
+              <span aria-hidden="true">${ikona}</span>${text}
+            </label>`).join('')}
+        </div>
+      </fieldset>
+    </section>
     <section class="karta">
       <label class="prepinac">
         <span>
@@ -358,6 +379,9 @@ async function obrazovkaNastavenia() {
       <p><strong>iPhone (Safari):</strong> tlačidlo Zdieľať → <em>Pridať na plochu</em>.</p>
       <p><small>Aplikácia funguje aj offline. Všetky údaje sú uložené iba v tvojom zariadení.</small></p>
     </section>`;
+
+  app.querySelectorAll('input[name="tema"]').forEach((radio) =>
+    radio.addEventListener('change', () => tema.nastav(radio.value)));
 
   const prepinac = app.querySelector('#notifikacie');
   const info = app.querySelector('#info-notifikacie');
@@ -396,6 +420,7 @@ tlacidloSpat.addEventListener('click', () => {
   else location.replace('#/');
 });
 
+tema.inicializuj();
 window.addEventListener('hashchange', router);
 router();
 
