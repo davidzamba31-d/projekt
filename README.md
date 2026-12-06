@@ -15,7 +15,7 @@ Semestrálny projekt na predmet **Vývoj mobilných aplikácií**.
 - 🗑️ pri odstránení sa zapíše, či bola potravina zjedená alebo vyhodená
 - 📊 štatistika za mesiac a porovnanie s minulým mesiacom
 - 📴 funguje offline, dá sa nainštalovať na plochu telefónu
-- 🌙 svetlý aj tmavý režim
+- 🌙 farebný režim: svetlý, tmavý alebo podľa zariadenia
 
 Všetky údaje sú uložené iba v zariadení (IndexedDB), aplikácia nepoužíva server.
 
@@ -67,7 +67,8 @@ node --test
 │   ├── app.js              # router a obrazovky (zoznam, formulár, detail, štatistika, nastavenia)
 │   ├── logic.js            # čistá logika bez DOM – testovaná
 │   ├── db.js               # práca s IndexedDB
-│   └── notifications.js    # povolenie a odosielanie notifikácií
+│   ├── notifications.js    # povolenie a odosielanie notifikácií
+│   └── tema.js             # farebný režim (svetlý / tmavý / podľa zariadenia)
 ├── icons/                  # ikony aplikácie
 ├── tests/logic.test.js     # unit testy
 └── package.json            # skripty npm start / npm test
@@ -75,7 +76,7 @@ node --test
 
 ## Aktualizácia aplikácie
 
-Pri zmene ľubovoľného súboru zvýš konštantu `VERZIA` v `sw.js` (napr. `chladnicka-v2`). Inak budú mať nainštalované aplikácie stále starú verziu z cache.
+Pri zmene ľubovoľného súboru zvýš konštantu `VERZIA` v `sw.js` (napr. z `chladnicka-v2` na `chladnicka-v3`). Inak budú mať nainštalované aplikácie stále starú verziu z cache.
 
 ## Technológie
 

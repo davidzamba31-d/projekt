@@ -74,3 +74,6 @@ Aplikácia sa správa ako bežná mobilná aplikácia.
 
 **US 5.2:** Ako používateľ chcem aplikáciu používať aj bez internetu, napr. v obchode bez signálu.
 - Tasks: service worker s cache súborov aplikácie, verzovanie cache pri aktualizácii
+
+**US 5.3:** Ako používateľ chcem si vybrať svetlý, tmavý alebo režim podľa zariadenia, aby sa mi aplikácia príjemne používala vo dne aj večer.
+- Tasks: tmavé farby cez atribút `data-tema` v CSS, modul tema.js s uložením voľby do localStorage, skript v `<head>` proti bliknutiu, výber režimu v nastaveniach, sledovanie zmeny režimu zariadenia
