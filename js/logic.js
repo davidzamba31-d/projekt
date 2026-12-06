@@ -137,6 +137,25 @@ export function textNotifikacie(potraviny) {
   };
 }
 
+/** Voľby farebného režimu v nastaveniach. */
+export const TEMY = Object.freeze({
+  SVETLY: 'svetly',
+  TMAVY: 'tmavy',
+  SYSTEM: 'system',
+});
+
+/** Overí uloženú voľbu; neznáma alebo chýbajúca hodnota = podľa zariadenia. */
+export function platnaTema(volba) {
+  return Object.values(TEMY).includes(volba) ? volba : TEMY.SYSTEM;
+}
+
+/** Výsledný režim ('svetly' / 'tmavy') podľa voľby a toho, či má zariadenie zapnutý tmavý režim. */
+export function vyslednaTema(volba, zariadenieTmave) {
+  const v = platnaTema(volba);
+  if (v === TEMY.SYSTEM) return zariadenieTmave ? TEMY.TMAVY : TEMY.SVETLY;
+  return v;
+}
+
 /** Štatistika zo záznamov histórie za daný mesiac (mesiac 1–12). */
 export function statistikaMesiaca(historia, rok, mesiac) {
   const predpona = `${rok}-${dvojmiestne(mesiac)}`;
