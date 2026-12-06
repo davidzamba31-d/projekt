@@ -12,6 +12,17 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Chladnička">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Nastaví farebný režim ešte pred vykreslením stránky, aby nebliklo (rovnaká logika ako js/tema.js).
+    (function () {
+      var volba;
+      try { volba = localStorage.getItem('tema'); } catch (e) {}
+      var tmavy = volba === 'tmavy' ||
+        (volba !== 'svetly' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-tema', tmavy ? 'tmavy' : 'svetly');
+      if (tmavy) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1b211e');
+    })();
+  </script>
 </head>
 <body>
   <header class="hlavicka">
